@@ -1,0 +1,26 @@
+[project]
+name = "protonmail-mcp"
+version = "0.1.0"
+description = "Small, read-only-by-default MCP server for Proton Mail through Proton Mail Bridge (local IMAP/SMTP, pinned TLS)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+# One dependency: the official MCP Python SDK. IMAP, SMTP, TLS and mail parsing
+# all come from the Python standard library.
+dependencies = ["mcp>=2.4,<3"]
+
+[project.scripts]
+protonmail-mcp = "protonmail_mcp.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/protonmail_mcp"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

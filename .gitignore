@@ -1,0 +1,22 @@
+# Python and tooling
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Secrets and certificates: never commit these
+bridge-cert/
+*.pem
+*.key
+*.crt
+*.p12
+.env
+.env.*
+
+# macOS
+.DS_Store
